@@ -9,18 +9,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Cari folder project
-        run: |
-          for z in *.zip; do
-            if [ -f "$z" ]; then unzip -o -q "$z"; fi
-          done
-          f=$(find . -name 'settings.gradle*' | head -n 1)
-          if [ -z "$f" ]; then
-            echo "settings.gradle tidak ada di repo. Isi repo:"
-            find . -path ./.git -prune -o -type f -print
-            exit 1
-          fi
-          echo "PROJECT_DIR=$(dirname "$f")" >> "$GITHUB_ENV"
       - name: Setup Java 17
         uses: actions/setup-java@v4
         with:
@@ -31,10 +19,9 @@ jobs:
         with:
           gradle-version: '8.2'
       - name: Build Debug APK
-        working-directory: ${{ env.PROJECT_DIR }}
         run: gradle assembleDebug
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Widget-Sholat-APK
-          path: ${{ env.PROJECT_DIR }}/app/build/outputs/apk/debug/app-debug.apk
+          path: app/build/outputs/apk/debug/app-debug.apk
