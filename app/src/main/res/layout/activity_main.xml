@@ -168,7 +168,7 @@
             android:layout_height="wrap_content"
             android:gravity="start"
             android:lineSpacingExtra="4dp"
-            android:text=Sumber Data:\nJadwal Sholat: Kemenag RI (via API MyQuran)\nCuaca Realtime: Open-Meteo"
+            android:text="Sumber Data:\nJadwal Sholat: Kemenag RI (via API MyQuran)\nCuaca Realtime: Open-Meteo"
             android:textColor="#80FFFFFF"
             android:textSize="11.5sp" />
 
