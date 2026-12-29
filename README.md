@@ -176,18 +176,15 @@ Aplikasi membutuhkan beberapa izin Android untuk menjalankan fungsinya:
 
 ---
 
-## 📄 License
-
-Lisensi proyek belum ditentukan.
-
-Jika ingin mengizinkan orang lain menggunakan, memodifikasi, dan mendistribusikan kode sumber, pertimbangkan untuk menambahkan lisensi seperti MIT License setelah menentukan ketentuan distribusinya.
-
----
-
 ## ❤️ Credits
 
 Dikembangkan dengan tujuan menghadirkan widget jadwal sholat yang sederhana, informatif, dan nyaman digunakan setiap hari.
 
-Terima kasih kepada penyedia layanan API dan seluruh pihak yang mendukung pengembangan proyek ini.
+Terima kasih kepada :
+- Allah SWT
+- Nabi Muhammad SAW
+- Orang Tua
+- Teman
+- Penyedia layanan API dan seluruh pihak yang mendukung pengembangan proyek ini.
 
 **Made with ❤️ for Android users.**
