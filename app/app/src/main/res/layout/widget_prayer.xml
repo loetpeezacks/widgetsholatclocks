@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_liquid_glass_dark"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="18dp">
+
+    <!-- 1. Kalender & Simbol Cuaca + Keterangan (Posisi di Atas) -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="horizontal">
+
+        <TextClock
+            android:id="@+id/tv_date"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:format24Hour="EEEE, d MMM yyyy"
+            android:format12Hour="EEEE, d MMM yyyy"
+            android:shadowColor="#66000000"
+            android:shadowRadius="4"
+            android:textColor="#F2FFFFFF"
+            android:textSize="12.5sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tv_dot"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="7dp"
+            android:shadowColor="#66000000"
+            android:shadowRadius="4"
+            android:text="•"
+            android:textColor="#B3FFFFFF" />
+
+        <TextView
+            android:id="@+id/tv_weather"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:shadowColor="#66000000"
+            android:shadowRadius="4"
+            android:text="🌤️ --°C • Memuat..."
+            android:textColor="#F2FFFFFF"
+            android:textSize="12.5sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- 2. Jam Realtime HH:MM:SS (Posisi di Bawah Kalender) -->
+    <TextClock
+        android:id="@+id/tv_clock"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:format24Hour="HH:mm:ss"
+        android:format12Hour="HH:mm:ss"
+        android:shadowColor="#66000000"
+        android:shadowRadius="6"
+        android:textColor="#FFFFFF"
+        android:textSize="42sp"
+        android:textStyle="bold" />
+
+    <!-- Garis Pembatas -->
+    <LinearLayout
+        android:id="@+id/divider_line"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginVertical="10dp"
+        android:background="#33FFFFFF" />
+
+    <!-- Lokasi (Otomatis Berubah Sesuai GPS) -->
+    <TextView
+        android:id="@+id/tv_location"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="10dp"
+        android:letterSpacing="0.06"
+        android:shadowColor="#66000000"
+        android:shadowRadius="4"
+        android:text="MENDETEKSI LOKASI..."
+        android:textColor="#CCFFFFFF"
+        android:textSize="11sp"
+        android:textStyle="bold" />
+
+    <!-- 3. Jadwal Sholat (Dinamis: 5, 6, atau 7 kolom sesuai toggle Imsak & Tahajud) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <!-- Opsional: Tahajud -->
+        <LinearLayout
+            android:id="@+id/item_tahajud"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="2.5dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_item_dark"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingVertical="7dp"
+            android:visibility="gone">
+            <TextView android:id="@+id/lbl_tahajud" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Tahajud" android:textColor="#CCFFFFFF" android:textSize="9.5sp" android:singleLine="true" />
+            <TextView android:id="@+id/t_tahajud" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--:--" android:textColor="#FFFFFF" android:textSize="11sp" android:textStyle="bold" android:singleLine="true" />
+        </LinearLayout>
+
+        <!-- Opsional: Imsak -->
+        <LinearLayout
+            android:id="@+id/item_imsak"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="2.5dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_item_dark"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingVertical="7dp"
+            android:visibility="gone">
+            <TextView android:id="@+id/lbl_imsak" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Imsak" android:textColor="#CCFFFFFF" android:textSize="9.5sp" android:singleLine="true" />
+            <TextView android:id="@+id/t_imsak" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--:--" android:textColor="#FFFFFF" android:textSize="11sp" android:textStyle="bold" android:singleLine="true" />
+        </LinearLayout>
+
+        <!-- Subuh -->
+        <LinearLayout
+            android:id="@+id/item_subuh"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="2.5dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_item_dark"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingVertical="7dp">
+            <TextView android:id="@+id/lbl_subuh" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Subuh" android:textColor="#CCFFFFFF" android:textSize="10sp" android:singleLine="true" />
+            <TextView android:id="@+id/t_subuh" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--:--" android:textColor="#FFFFFF" android:textSize="11.5sp" android:textStyle="bold" android:singleLine="true" />
+        </LinearLayout>
+
+        <!-- Dzuhur -->
+        <LinearLayout
+            android:id="@+id/item_dzuhur"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="2.5dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_item_dark"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingVertical="7dp">
+            <TextView android:id="@+id/lbl_dzuhur" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Dzuhur" android:textColor="#CCFFFFFF" android:textSize="10sp" android:singleLine="true" />
+            <TextView android:id="@+id/t_dzuhur" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--:--" android:textColor="#FFFFFF" android:textSize="11.5sp" android:textStyle="bold" android:singleLine="true" />
+        </LinearLayout>
+
+        <!-- Ashar -->
+        <LinearLayout
+            android:id="@+id/item_ashar"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="2.5dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_item_dark"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingVertical="7dp">
+            <TextView android:id="@+id/lbl_ashar" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Ashar" android:textColor="#CCFFFFFF" android:textSize="10sp" android:singleLine="true" />
+            <TextView android:id="@+id/t_ashar" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--:--" android:textColor="#FFFFFF" android:textSize="11.5sp" android:textStyle="bold" android:singleLine="true" />
+        </LinearLayout>
+
+        <!-- Maghrib -->
+        <LinearLayout
+            android:id="@+id/item_maghrib"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="2.5dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_item_dark"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingVertical="7dp">
+            <TextView android:id="@+id/lbl_maghrib" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Maghrib" android:textColor="#CCFFFFFF" android:textSize="10sp" android:singleLine="true" />
+            <TextView android:id="@+id/t_maghrib" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--:--" android:textColor="#FFFFFF" android:textSize="11.5sp" android:textStyle="bold" android:singleLine="true" />
+        </LinearLayout>
+
+        <!-- Isya -->
+        <LinearLayout
+            android:id="@+id/item_isya"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="2.5dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_item_dark"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingVertical="7dp">
+            <TextView android:id="@+id/lbl_isya" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Isya" android:textColor="#CCFFFFFF" android:textSize="10sp" android:singleLine="true" />
+            <TextView android:id="@+id/t_isya" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--:--" android:textColor="#FFFFFF" android:textSize="11.5sp" android:textStyle="bold" android:singleLine="true" />
+        </LinearLayout>
+
+    </LinearLayout>
+</LinearLayout>
