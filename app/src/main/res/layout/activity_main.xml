@@ -171,7 +171,7 @@
     android:layout_marginStart="0dp"
     android:layout_marginEnd="0dp"
     android:lineSpacingExtra="4dp"
-    android:text="Source Data\nJadwal Sholat: Kemenag RI (via API MyQuran)\nCuaca Realtime: Open-Meteo"
+    android:text="Source Data\nJadwal Sholat : Kemenag RI (via API MyQuran)\nCuaca Realtime : Open-Meteo"
     android:textColor="#80FFFFFF"
     android:textSize="11sp" />
 
