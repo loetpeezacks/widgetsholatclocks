@@ -156,32 +156,36 @@
             android:textColor="#A5D6A7"
             android:textSize="12sp" />
 
-        <!-- Watermark Sumber Data (Di Dalam Aplikasi, Bukan di Widget) -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:layout_marginBottom="14dp"
-            android:background="#26FFFFFF" />
+       
+<!-- Watermark Sumber Data -->
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="1dp"
+    android:layout_marginBottom="14dp"
+    android:background="#26FFFFFF" />
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:gravity="start"
-            android:lineSpacingExtra="1dp"
-            android:text="Sumber Data:\nJadwal Sholat: Kemenag RI (via API MyQuran)\nCuaca Realtime: Open-Meteo"
-            android:textColor="#80FFFFFF"
-            android:textSize="11sp" />
+<TextView
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="start"
+    android:layout_marginStart="0dp"
+    android:layout_marginEnd="0dp"
+    android:lineSpacingExtra="4dp"
+    android:text="Source Data\nJadwal Sholat: Kemenag RI (via API MyQuran)\nCuaca Realtime: Open-Meteo"
+    android:textColor="#80FFFFFF"
+    android:textSize="11sp" />
 
-          <!-- Tambahkan bagian ini -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:gravity="center"
-            android:text="Created by :Lutfi Zakaria"
-            android:textColor="#66FFFFFF"
-            android:textSize="10sp"
-            android:textStyle="italic" />
+<!-- Created By -->
+<TextView
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="10dp"
+    android:gravity="center"
+    android:text="Created by : Lutfi Zakaria"
+    android:textColor="#66FFFFFF"
+    android:textSize="10sp"
+    android:textStyle="italic" />
+
 
    
     </LinearLayout>
