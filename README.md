@@ -1,4 +1,4 @@
-# 🕌 Widget Sholat
+# 🕌 Widget Sholat Clocks
 
 **A beautiful, minimalist, and customizable Android prayer time widget.**
 
