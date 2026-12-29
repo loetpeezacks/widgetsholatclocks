@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Lapisan dasar kaca cair terang semi-transparan -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="315"
+                android:startColor="#70FFFFFF"
+                android:centerColor="#38FFFFFF"
+                android:endColor="#52E8F4FF"
+                android:type="linear" />
+            <corners android:radius="30dp" />
+        </shape>
+    </item>
+    <!-- Kilau specular tepi atas & pinggir (efek refraksi kaca iPhone) -->
+    <item
+        android:top="1dp"
+        android:left="1dp"
+        android:right="1dp"
+        android:bottom="1dp">
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:startColor="#48FFFFFF"
+                android:centerColor="#00FFFFFF"
+                android:endColor="#18FFFFFF"
+                android:type="linear" />
+            <corners android:radius="29dp" />
+            <stroke
+                android:width="1.2dp"
+                android:color="#A6FFFFFF" />
+        </shape>
+    </item>
+</layer-list>
