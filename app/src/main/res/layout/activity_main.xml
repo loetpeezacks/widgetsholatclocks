@@ -183,7 +183,6 @@
             android:textSize="10sp"
             android:textStyle="italic" />
 
-    </LinearLayout>
-</ScrollView>
+   
     </LinearLayout>
 </ScrollView>
