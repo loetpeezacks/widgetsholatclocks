@@ -170,7 +170,20 @@
             android:lineSpacingExtra="4dp"
             android:text="Sumber Data:\nJadwal Sholat: Kemenag RI (via API MyQuran)\nCuaca Realtime: Open-Meteo"
             android:textColor="#80FFFFFF"
-            android:textSize="11.5sp" />
+            android:textSize="11sp" />
 
+          <!-- Tambahkan bagian ini -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center"
+            android:text="Created by :Lutfi Zakaria"
+            android:textColor="#66FFFFFF"
+            android:textSize="10sp"
+            android:textStyle="italic" />
+
+    </LinearLayout>
+</ScrollView>
     </LinearLayout>
 </ScrollView>
